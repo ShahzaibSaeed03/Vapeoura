@@ -1,0 +1,22 @@
+<div
+  class="grid gap-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:grid-cols-3 sm:p-5 mb-10"
+>
+  <div
+    *ngFor="let benefit of benefits"
+    class="flex items-start gap-3 rounded-xl bg-slate-900/80 p-3 shadow-inner shadow-black/50"
+  >
+    <div
+      class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400/20 via-teal-300/10 to-indigo-400/20 text-lg"
+    >
+      <span>{{ benefit.icon }}</span>
+    </div>
+    <div class="space-y-0.5">
+      <h3 class="text-sm font-semibold text-slate-50">
+        {{ benefit.title }}
+      </h3>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        {{ benefit.subtitle }}
+      </p>
+    </div>
+  </div>
+</div>

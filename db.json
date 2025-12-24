@@ -1,0 +1,63 @@
+{
+  "hero": {
+    "title": "Feel the Aura in Every Puff.",
+    "subtitle": "Vape Aura brings you smooth, flavor-rich clouds with a clean, modern design.",
+    "tagline": "NEXT-GEN VAPING EXPERIENCE",
+    "badge": "VAPE AURA",
+    "primaryCta": "Explore Flavors",
+    "secondaryCta": "View Devices",
+    "bgImage": "hero-vape.png",
+    "highlights": [
+      {
+        "label": "Nicotine-Free Options",
+        "value": "✔ Available"
+      },
+      {
+        "label": "Flavors Crafted",
+        "value": "25+"
+      },
+      {
+        "label": "Delivery Time",
+        "value": "< 24h*"
+      }
+    ]
+  },
+  "spotlight": {
+    "label": "FEATURED DEVICE",
+    "titlePrefix": "Introducing the",
+    "highlight": "Aura X Pro",
+    "titleSuffix": "– redefining flavor depth and battery endurance.",
+    "description": "The Aura X Pro combines 7500-puff endurance, fast-charge Type-C technology, and an intelligent airflow sensor for smoother vapor delivery. Designed for heavy users and flavor chasers alike.",
+    "ctaText": "Shop Aura X Pro",
+    "note": "Now available in four colors and two nicotine levels.",
+    "features": [
+      {
+        "label": "Battery Life",
+        "value": "650 mAh • Type-C fast charge"
+      },
+      {
+        "label": "Puffs",
+        "value": "Up to 7500"
+      },
+      {
+        "label": "Flavors",
+        "value": "10 premium blends"
+      }
+    ],
+    "topDeviceTitle": "VAPE AURA",
+    "topDeviceSubtitle": "Aura X Pro Edition",
+    "topChipLabel": "Live Stock",
+    "auraDensityLabel": "Nicotine Strength",
+    "auraDensityValue": "2% / 5% options",
+    "idealUsageLabel": "Best For",
+    "idealUsageValue": "All-day vaping • Heavy users",
+    "image": "aura-x-pro.png",
+    "imageAlt": "Aura X Pro vape device with sleek matte finish and LED indicator",
+    "pricing": {
+      "currency": "USD",
+      "price": 24.99,
+      "discount": "10%",
+      "availability": "In Stock"
+    }
+  }
+}

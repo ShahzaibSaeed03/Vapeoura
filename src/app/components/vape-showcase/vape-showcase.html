@@ -1,0 +1,100 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-semibold tracking-tight">
+        Featured Aura Devices
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">
+        Hand-picked setups tuned for flavor, smoothness, and style.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-2 text-xs font-medium text-slate-100 hover:border-emerald-400 hover:bg-slate-900 transition"
+    >
+      View all line-up
+      <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+
+  <div
+    class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+  >
+    <article
+      *ngFor="let card of cards"
+      class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/80 via-slate-900/40 to-slate-950 p-4 shadow-lg shadow-black/40 transition hover:-translate-y-1 hover:border-emerald-400/70 hover:shadow-[0_0_40px_rgba(16,185,129,0.55)]"
+    >
+      <!-- Glow -->
+      <div
+        class="pointer-events-none absolute -top-10 right-[-60px] h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl transition group-hover:bg-emerald-400/30"
+      ></div>
+
+      <div class="relative flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <h3 class="text-base font-semibold text-slate-50">
+              {{ card.name }}
+            </h3>
+            <p class="text-xs font-medium text-emerald-300">
+              {{ card.flavor }}
+            </p>
+          </div>
+
+          <div
+            *ngIf="card.badge"
+            class="rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-emerald-300"
+          >
+            {{ card.badge }}
+          </div>
+        </div>
+
+        <!-- “Device stick” visualization -->
+        <div class="flex items-center gap-4 pt-2">
+          <div
+            class="relative h-28 w-10 rounded-full bg-gradient-to-b from-emerald-400 via-teal-300 to-indigo-400 shadow-[0_0_30px_rgba(16,185,129,0.7)] transition group-hover:scale-[1.03]"
+          >
+            <div
+              class="absolute inset-x-1 top-2 h-3 rounded-full bg-slate-900/70"
+            ></div>
+            <div
+              class="absolute inset-x-2 bottom-4 h-7 rounded-full bg-slate-950/60"
+            ></div>
+            <div
+              class="absolute -bottom-4 left-1/2 h-6 w-12 -translate-x-1/2 rounded-full bg-slate-900/80 blur-xl"
+            ></div>
+          </div>
+
+          <div class="flex-1 space-y-2 text-xs">
+            <p class="text-slate-300">
+              {{ card.tag }}
+            </p>
+            <p class="flex items-center gap-2 text-slate-400">
+              <span
+                class="inline-flex h-2 w-2 rounded-full bg-emerald-400"
+              ></span>
+              Strength:
+              <span class="font-semibold text-slate-100">{{
+                card.strength
+              }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between text-[0.7rem]">
+          <span class="text-slate-500">Aura score</span>
+          <div class="flex items-center gap-1">
+            <div
+              class="h-1.5 w-16 overflow-hidden rounded-full bg-slate-800"
+            >
+              <div
+                class="h-full w-11/12 bg-gradient-to-r from-emerald-400 to-teal-300"
+              ></div>
+            </div>
+            <span class="text-emerald-300 font-semibold">9.4</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

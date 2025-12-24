@@ -1,0 +1,275 @@
+<div class="min-h-screen bg-slate-950 text-slate-50">
+  <section
+    class="relative mx-auto max-w-6xl px-4 py-10 sm:px-8 lg:py-14"
+  >
+    <!-- page heading -->
+    <div class="space-y-2">
+      <p
+        class="text-[0.7rem] uppercase tracking-[0.25em] text-emerald-300/80"
+      >
+        Our Catalog
+      </p>
+      <h1
+        class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight"
+      >
+        All products in the
+        <span
+          class="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent"
+        >
+          Vape Aura
+        </span>
+        collection.
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 max-w-2xl">
+        Explore new arrivals, disposables, coils, batteries, and e-liquids —
+        laid out in clean, big cards that are easy to scan on any screen.
+      </p>
+    </div>
+
+    <!-- 🔁 ONE REUSABLE PRODUCT CARD TEMPLATE -->
+    <ng-template #productCard let-product>
+      <article
+        class="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-900/90 to-slate-950 p-4 sm:p-5 shadow-[0_0_45px_rgba(15,23,42,0.9)] transition hover:-translate-y-1.5 hover:border-emerald-400/70 hover:shadow-[0_0_65px_rgba(16,185,129,0.5)]"
+      >
+        <!-- IMAGE BLOCK -->
+        <div
+          class="relative mb-4 flex h-52 sm:h-56 items-center justify-center overflow-hidden rounded-2xl bg-slate-950"
+        >
+          <!-- aura glow -->
+          <div
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.4),_transparent_55%)] opacity-60 group-hover:opacity-90 transition-opacity duration-500"
+          ></div>
+
+          <!-- image -->
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+            class="relative h-40 sm:h-44 w-auto object-contain drop-shadow-[0_0_40px_rgba(16,185,129,0.7)] transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+        </div>
+
+        <!-- TAG / STRENGTH -->
+        <div class="flex items-center justify-between text-[0.7rem] mb-1">
+          <span
+            *ngIf="product.tag"
+            class="rounded-full border border-emerald-400/60 bg-emerald-500/10 px-2 py-0.5 text-emerald-300"
+          >
+            {{ product.tag }}
+          </span>
+          <span
+            *ngIf="product.strength"
+            class="ml-auto text-[0.7rem] text-slate-400"
+          >
+            {{ product.strength }}
+          </span>
+        </div>
+
+        <!-- TITLE -->
+        <h3
+          class="text-sm sm:text-[0.98rem] font-semibold text-slate-50 line-clamp-2"
+        >
+          {{ product.name }}
+        </h3>
+
+        <!-- PRICE + BUTTON -->
+        <div
+          class="mt-3 flex items-end justify-between gap-3 text-sm"
+        >
+          <div class="flex flex-col">
+            <span class="text-[0.7rem] text-slate-400">
+              Price
+            </span>
+            <span class="text-emerald-300 font-semibold">
+              Rs {{ product.price | number: '1.0-0' }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            (click)="onViewDetails()"
+            class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-3.5 py-1.5 text-[0.78rem] font-semibold text-slate-950 shadow-[0_0_22px_rgba(16,185,129,0.7)] transition hover:bg-emerald-400"
+          >
+            View details
+          </button>
+        </div>
+      </article>
+    </ng-template>
+
+    <!-- ========== SECTION: NEW ARRIVALS ========== -->
+    <section class="mt-10">
+      <!-- heading row -->
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+            New Arrivals
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Fresh drops and latest hardware in the Vape Aura lineup.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="onViewAll('new')"
+          class="inline-flex items-center gap-1 rounded-full border border-emerald-400/60 bg-slate-950/80 px-4 py-1.5 text-[0.75rem] font-medium text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500/10 hover:text-emerald-200 transition"
+        >
+          View all new arrivals
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <!-- cards -->
+      <div
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <ng-container *ngFor="let product of newArrivals">
+          <ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product}"
+          ></ng-container>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: DISPOSABLES ========== -->
+    <section class="mt-14">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+            All Disposable Vapes
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Ready-to-use sticks for travel, nights out, or easy daily use.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="onViewAll('disposable')"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/80 px-4 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300 transition"
+        >
+          View all disposables
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <ng-container *ngFor="let product of disposables">
+          <ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product}"
+          ></ng-container>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: COILS ========== -->
+    <section class="mt-14">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+            Coils
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Keep your draw fresh and flavor-rich with tuned coils.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="onViewAll('coil')"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/80 px-4 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300 transition"
+        >
+          View all coils
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <ng-container *ngFor="let product of coils">
+          <ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product}"
+          ></ng-container>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: BATTERIES ========== -->
+    <section class="mt-14">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+            Batteries
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Power cells tuned for long sessions and fast recharges.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="onViewAll('battery')"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/80 px-4 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300 transition"
+        >
+          View all batteries
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <ng-container *ngFor="let product of batteries">
+          <ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product}"
+          ></ng-container>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: E-LIQUIDS ========== -->
+    <section class="mt-14 mb-4">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+            E-Liquids & NIC Salts
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Flavor profiles tuned for both smooth clouds and discrete sessions.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="onViewAll('eliquid')"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/80 px-4 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300 transition"
+        >
+          View all e-liquids
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <ng-container *ngFor="let product of eLiquids">
+          <ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product}"
+          ></ng-container>
+        </ng-container>
+      </div>
+    </section>
+  </section>
+</div>

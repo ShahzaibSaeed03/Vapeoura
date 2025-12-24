@@ -1,0 +1,124 @@
+<div *ngIf="spotlight$ | async as spotlight"
+  class="relative overflow-hidden rounded-[2.5rem] border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12 shadow-[0_0_60px_rgba(15,23,42,1)]">
+  <!-- background glows -->
+  <div class="pointer-events-none absolute -top-40 left-[-80px] h-72 w-72 rounded-full bg-emerald-500/25 blur-3xl">
+  </div>
+  <div class="pointer-events-none absolute -bottom-40 right-[-80px] h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl">
+  </div>
+
+  <div class="relative flex flex-col items-center gap-10 lg:flex-row lg:items-center">
+    <!-- TEXT -->
+    <div class="w-full lg:w-1/2 space-y-4">
+      <p class="text-xs uppercase tracking-[0.3em] text-emerald-300/80">
+        {{ spotlight.label }}
+      </p>
+      <h2 class="text-balance text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
+        {{ spotlight.titlePrefix }}
+        <span class="text-emerald-300">
+          {{ spotlight.highlight }}
+        </span>
+        {{ spotlight.titleSuffix }}
+      </h2>
+      <p class="text-sm sm:text-base text-slate-300/90 max-w-xl">
+        {{ spotlight.description }}
+      </p>
+
+      <div class="grid gap-3 sm:grid-cols-3 pt-2">
+        <div *ngFor="let feature of spotlight.features"
+          class="rounded-2xl border border-slate-700/80 bg-slate-950/80 px-3 py-2 text-xs text-slate-300 shadow-inner shadow-black/50">
+          <p class="text-[0.65rem] text-slate-400 uppercase tracking-wide">
+            {{ feature.label }}
+          </p>
+          <p class="mt-1 font-semibold text-emerald-300">
+            {{ feature.value }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-3">
+        <button type="button"
+          class="group inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/40 transition hover:-translate-y-0.5 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80">
+          {{ spotlight.ctaText }}
+          <span class="inline-block translate-x-0 transition group-hover:translate-x-1" aria-hidden="true">
+            ↗
+          </span>
+        </button>
+
+        <span class="text-[0.7rem] text-slate-400">
+          {{ spotlight.note }}
+        </span>
+      </div>
+    </div>
+
+ 
+<div class="w-full lg:w-1/2 flex items-center justify-center mt-4 lg:mt-0">
+  <div
+    class="relative h-[420px] sm:h-[480px] lg:h-[520px] w-full max-w-[480px] rounded-[2.5rem] border border-slate-700/70 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 p-5 shadow-[0_0_120px_rgba(16,185,129,0.35)] overflow-visible"
+  >
+    <div
+      class="relative h-full w-full rounded-[2rem] flex flex-col justify-between items-center px-6 py-5 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"
+    >
+      <!-- top bar with label -->
+      <div class="flex w-full items-center justify-between">
+        <div class="space-y-0.5">
+          <p class="text-[0.6rem] uppercase tracking-[0.2em] text-slate-500">
+            {{ spotlight.topDeviceTitle }}
+          </p>
+          <p class="text-xs font-semibold text-slate-100">
+            {{ spotlight.topDeviceSubtitle }}
+          </p>
+        </div>
+        <div
+          class="flex items-center gap-1 rounded-full bg-slate-900/80 px-3 py-1 text-[0.6rem] text-emerald-300 border border-emerald-400/40"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          {{ spotlight.topChipLabel }}
+        </div>
+      </div>
+
+      <!-- 🌟 CENTER PRODUCT IMAGE (ENLARGED) -->
+      <div
+        class="relative flex flex-1 items-center justify-center w-full overflow-visible"
+      >
+        <!-- large glow behind -->
+        <div
+          class="absolute h-64 w-64 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-full bg-emerald-500/30 blur-[120px]"
+        ></div>
+
+        <!-- main vape image -->
+        <img
+          [src]="spotlight.image"
+          [alt]="spotlight.imageAlt"
+          class="relative w-[95%] sm:w-[90%] lg:w-[85%] xl:w-[80%] scale-125 sm:scale-130 hover:scale-135 transition-transform duration-[1200ms] ease-out object-contain drop-shadow-[0_0_100px_rgba(16,185,129,0.8)]"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- bottom info -->
+      <div class="flex w-full items-center justify-between text-[0.7rem] mt-4">
+        <div class="space-y-0.5">
+          <p class="text-slate-400">{{ spotlight.auraDensityLabel }}</p>
+          <div class="flex items-center gap-2">
+            <div class="h-1.5 w-16 rounded-full bg-slate-800 overflow-hidden">
+              <div
+                class="h-full w-11/12 bg-gradient-to-r from-emerald-400 to-teal-300"
+              ></div>
+            </div>
+            <span class="text-emerald-300 font-semibold">
+              {{ spotlight.auraDensityValue }}
+            </span>
+          </div>
+        </div>
+        <div class="space-y-0.5 text-right">
+          <p class="text-slate-400">{{ spotlight.idealUsageLabel }}</p>
+          <p class="text-slate-100 font-semibold">
+            {{ spotlight.idealUsageValue }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<section
+  class="relative overflow-hidden rounded-[2.5rem] border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-6 py-10 sm:px-10 lg:px-16 shadow-[0_0_60px_rgba(15,23,42,1)]"
+>
+  <!-- background glow -->
+  <div
+    class="pointer-events-none absolute -top-40 left-[-80px] h-72 w-72 rounded-full bg-emerald-500/25 blur-3xl"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-40 right-[-80px] h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl"
+  ></div>
+
+  <div class="relative max-w-4xl mx-auto space-y-6 text-center">
+    <p class="text-xs uppercase tracking-[0.3em] text-emerald-300/80">
+      CONTACT US
+    </p>
+    <h2
+      class="text-balance text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight"
+    >
+      Let’s start a conversation.
+    </h2>
+    <p class="max-w-xl mx-auto text-sm text-slate-300/90">
+      Have a question about Vape Aura, partnership, or collaboration? Fill the
+      form below — we’ll get back within 24 hours.
+    </p>
+  </div>
+
+  <!-- FORM -->
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="onSubmit()"
+    class="relative mx-auto mt-8 max-w-3xl space-y-5 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 sm:p-8 shadow-inner shadow-black/40"
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-1"
+          >Email</label
+        >
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-emerald-400 focus:ring-1 outline-none transition"
+        />
+        <small
+          *ngIf="f['email'].touched && f['email'].invalid"
+          class="text-rose-400 text-xs"
+        >
+          Valid email required.
+        </small>
+      </div>
+
+      <!-- Mobile -->
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-1"
+          >Mobile</label
+        >
+        <input
+          type="text"
+          formControlName="mobile"
+          placeholder="03XXXXXXXXX"
+          class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-emerald-400 focus:ring-1 outline-none transition"
+        />
+        <small
+          *ngIf="f['mobile'].touched && f['mobile'].invalid"
+          class="text-rose-400 text-xs"
+        >
+          Enter valid number (10–15 digits).
+        </small>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div>
+      <label class="block text-sm font-medium text-slate-300 mb-1"
+        >Message</label
+      >
+      <textarea
+        formControlName="message"
+        rows="5"
+        placeholder="Write your message..."
+        class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-emerald-400 focus:ring-1 outline-none transition resize-none"
+      ></textarea>
+      <small
+        *ngIf="f['message'].touched && f['message'].invalid"
+        class="text-rose-400 text-xs"
+      >
+        Message must be at least 10 characters.
+      </small>
+    </div>
+
+    <!-- Submit -->
+    <div class="flex justify-center">
+      <button
+        type="submit"
+        class="group inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/40 transition hover:-translate-y-0.5 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+      >
+        <span
+          class="inline-block translate-x-0 transition group-hover:translate-x-1"
+          aria-hidden="true"
+          >✉</span
+        >
+        Send Message
+      </button>
+    </div>
+  </form>
+</section>

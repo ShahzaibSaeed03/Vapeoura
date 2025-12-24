@@ -1,0 +1,205 @@
+<div class="min-h-screen bg-slate-950 text-slate-50">
+  <section
+    class="relative mx-auto max-w-6xl px-4 py-10 sm:px-8 lg:py-14"
+  >
+    <!-- glowing background -->
+    <div
+      class="pointer-events-none absolute -top-32 left-[-80px] h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-40 right-[-80px] h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"
+    ></div>
+
+    <!-- header -->
+    <div class="relative mb-10">
+      <h1
+        class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent"
+      >
+        Your Shopping Cart
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 mt-2">
+        Review your selected products before checkout.
+      </p>
+    </div>
+
+    <!-- Empty Cart -->
+    <div
+      *ngIf="cartItems().length === 0"
+      class="flex flex-col items-center justify-center py-20 text-center"
+    >
+      <div
+        class="flex h-20 w-20 items-center justify-center rounded-full border border-slate-700 bg-slate-900 mb-5"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19m-12 0a1 1 0 11-2 0 1 1 0 012 0zm12 0a1 1 0 11-2 0 1 1 0 012 0z"
+          />
+        </svg>
+      </div>
+      <h2 class="text-xl font-semibold mb-2">Your cart is empty</h2>
+      <p class="text-slate-400 mb-6">
+        Looks like you haven’t added anything yet.
+      </p>
+      <button
+        routerLink="/products"
+        class="rounded-xl bg-emerald-500 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(16,185,129,0.8)] transition hover:bg-emerald-400"
+      >
+        Continue Shopping
+      </button>
+    </div>
+
+    <!-- CART ITEMS -->
+    <div
+      *ngIf="cartItems().length > 0"
+      class="relative grid gap-10 lg:grid-cols-[2fr_1fr]"
+    >
+      <!-- LEFT: cart items -->
+      <div class="space-y-5">
+        <div
+          *ngFor="let item of cartItems()"
+          class="group relative flex flex-col sm:flex-row gap-5 rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 p-4 sm:p-6 shadow-[0_0_50px_rgba(15,23,42,0.8)] transition hover:border-emerald-400/70 hover:shadow-[0_0_70px_rgba(16,185,129,0.4)]"
+        >
+          <!-- IMAGE -->
+          <div
+            class="flex-shrink-0 flex items-center justify-center sm:w-44 sm:h-44 rounded-2xl overflow-hidden bg-slate-950"
+          >
+            <img
+              [src]="item.image"
+              [alt]="item.name"
+              class="h-32 w-auto object-contain drop-shadow-[0_0_30px_rgba(16,185,129,0.7)] transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+
+          <!-- DETAILS -->
+          <div class="flex flex-col justify-between flex-1">
+            <div>
+              <h3
+                class="text-base sm:text-lg font-semibold text-slate-50 leading-snug"
+              >
+                {{ item.name }}
+              </h3>
+              <p class="text-sm text-slate-400 mt-1">
+                Price:
+                <span class="text-emerald-300 font-medium"
+                  >Rs {{ item.price | number: '1.0-0' }}</span
+                >
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between mt-4">
+              <!-- qty controls -->
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="decreaseQty(item)"
+                  class="h-8 w-8 rounded-full border border-slate-700 text-slate-300 hover:bg-slate-800"
+                >
+                  −
+                </button>
+                <span class="min-w-[2rem] text-center text-sm">{{
+                  item.qty
+                }}</span>
+                <button
+                  type="button"
+                  (click)="increaseQty(item)"
+                  class="h-8 w-8 rounded-full border border-slate-700 text-slate-300 hover:bg-slate-800"
+                >
+                  +
+                </button>
+              </div>
+
+              <div class="text-right">
+                <p class="text-sm text-slate-400">Subtotal</p>
+                <p class="text-emerald-300 font-semibold">
+                  Rs {{ item.price * item.qty | number: '1.0-0' }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- remove -->
+          <button
+            (click)="removeItem(item)"
+            class="absolute top-3 right-3 rounded-full bg-slate-800/60 p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: order summary -->
+      <div
+        class="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 h-fit shadow-[0_0_40px_rgba(15,23,42,0.9)]"
+      >
+        <h2
+          class="text-lg font-semibold border-b border-slate-800 pb-2 mb-2"
+        >
+          Order Summary
+        </h2>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>Subtotal</span>
+            <span>Rs {{ total() | number: '1.0-0' }}</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Shipping</span>
+            <span class="text-emerald-300">Free</span>
+          </div>
+          <div
+            class="flex justify-between border-t border-slate-800 pt-3 text-base font-semibold"
+          >
+            <span>Total</span>
+            <span class="text-emerald-300"
+              >Rs {{ total() | number: '1.0-0' }}</span
+            >
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-col gap-3">
+          <button
+            (click)="checkout()"
+            class="w-full rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(16,185,129,0.8)] transition hover:bg-emerald-400"
+          >
+            Proceed to Checkout
+          </button>
+
+          <button
+            routerLink="/products"
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm text-slate-200 hover:border-emerald-400 transition"
+          >
+            Continue Shopping
+          </button>
+
+          <button
+            (click)="clearCart()"
+            class="w-full rounded-xl border border-red-500/40 bg-red-500/10 px-5 py-2.5 text-sm text-red-300 hover:bg-red-500/20 transition"
+          >
+            Clear Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
